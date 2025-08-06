@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quote Generator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background-color: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background-color: #007BFF;
+      color: #fff;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #quoteBox {
+      display: none;
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #e8f0fe;
+      border-radius: 10px;
+    }
+
+    .quote-line {
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Window Washing Quote</h1>
+
+    <form id="quoteForm">
+      <label for="customerName">Customer Name</label>
+      <input type="text" id="customerName" required />
+
+      <label for="jobAddress">Job Address</label>
+      <input type="text" id="jobAddress" required />
+
+      <label for="serviceType">Service Type</label>
+      <select id="serviceType" required>
+        <option value="">Choose one</option>
+        <option value="Exterior Only">Exterior Only</option>
+        <option value="Interior Only">Interior Only</option>
+        <option value="Interior & Exterior">Interior & Exterior</option>
+      </select>
+
+      <label for="windowCount"># of Windows</label>
+      <input type="number" id="windowCount" required min="1" />
+
+      <label for="pricePerWindow">Price Per Window ($)</label>
+      <input type="number" id="pricePerWindow" value="10" required min="1" />
+
+      <button type="submit">Generate Quote</button>
+    </form>
+
+    <div id="quoteBox">
+      <h2>Customer Quote</h2>
+      <div class="quote-line"><strong>Name:</strong> <span id="qName"></span></div>
+      <div class="quote-line"><strong>Address:</strong> <span id="qAddress"></span></div>
+      <div class="quote-line"><strong>Service:</strong> <span id="qService"></span></div>
+      <div class="quote-line"><strong>Total Windows:</strong> <span id="qWindows"></span></div>
+      <div class="quote-line"><strong>Total Cost:</strong> $<span id="qTotal"></span></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("quoteForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("customerName").value;
+      const address = document.getElementById("jobAddress").value;
+      const service = document.getElementById("serviceType").value;
+      const windows = parseInt(document.getElementById("windowCount").value);
+      const price = parseFloat(document.getElementById("pricePerWindow").value);
+      const total = windows * price;
+
+      document.getElementById("qName").innerText = name;
+      document.getElementById("qAddress").innerText = address;
+      document.getElementById("qService").innerText = service;
+      document.getElementById("qWindows").innerText = windows;
+      document.getElementById("qTotal").innerText = total.toFixed(2);
+
+      document.getElementById("quoteBox").style.display = "block";
+    });
+  </script>
+</body>
+</html>
